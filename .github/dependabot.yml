@@ -1,0 +1,54 @@
+# Dependabot Configuration
+# Tự động cập nhật dependencies để fix security vulnerabilities
+# Docs: https://docs.github.com/en/code-security/dependabot
+
+version: 2
+
+updates:
+  # npm dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Ho_Chi_Minh"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+      - "security"
+    reviewers:
+      - "vinhltt"  # Thay bằng username của bạn
+    # Nhóm các minor/patch updates
+    groups:
+      dev-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "patch"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Ho_Chi_Minh"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "ci/cd"
+      - "security"
+
+# Cấu hình bảo mật bổ sung
+# - Dependabot sẽ tự động tạo PR cho security updates
+# - Security updates được ưu tiên và tạo riêng (không nhóm)
+# - Các updates sẽ chạy CI tests trước khi merge
